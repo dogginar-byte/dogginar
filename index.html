@@ -1,12 +1,1175 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>ZeroUpload Tools — Free Browser Utilities</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230c6b4f'/%3E%3Cpath d='M16 6l7 3v6c0 5-3 8.5-7 11-4-2.5-7-6-7-11V9z' fill='%23c8f169'/%3E%3C/svg%3E" />
+<title>LocalTool Hub — Private Image Converter, Compressor &amp; Image to PDF</title>
+<meta name="description" content="Convert and compress PNG, JPEG and WebP images and merge images into a PDF — 100% in your browser. No uploads, no sign-up, EXIF metadata removed automatically." />
+<meta name="keywords" content="image converter, image compressor, png to jpg, jpg to webp, webp converter, image to pdf, merge images to pdf, remove exif, private online tools" />
+<meta name="robots" content="index, follow" />
+<link rel="canonical" href="https://dogginar-byte.github.io/dogginar/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="LocalTool Hub" />
+<meta property="og:url" content="https://dogginar-byte.github.io/dogginar/" />
+<meta property="og:title" content="LocalTool Hub — Private browser tools, zero uploads" />
+<meta property="og:description" content="Convert, compress and merge images into PDF entirely on your device. Your files never leave your browser." />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="LocalTool Hub — Private browser tools, zero uploads" />
+<meta name="twitter:description" content="Convert, compress and merge images into PDF entirely on your device. Your files never leave your browser." />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"LocalTool Hub","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Privacy-first image converter, compressor and image-to-PDF tool that runs entirely in the browser with no file uploads.","featureList":["PNG JPEG WebP conversion","Image compression with quality control","EXIF metadata removal","Merge images into PDF","No server upload"]}
+</script>
+<style>
+:root{
+  color-scheme:light dark;
+  --bg:#edf0ec; --surface:#ffffff; --surface2:#f4f6f3; --ink:#14201b; --muted:#5b6a62;
+  --line:#d8ded8; --accent:#0c6b4f; --accent-ink:#ffffff; --lime:#c8f169; --amber:#b45309;
+  --danger:#b3261e; --good:#0c7a43; --header:#101b16; --header-ink:#eef4ee; --shadow:0 18px 45px rgba(16,32,24,.10);
+  --radius:18px; --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0d1411;--surface:#151f1a;--surface2:#1a2620;--ink:#e8f0ea;--muted:#9db0a4;--line:#2a3830;
+  --accent:#2fae82;--accent-ink:#07130d;--lime:#c8f169;--amber:#f0b35e;--danger:#ff8a80;--good:#5fd598;
+  --header:#0a120e;--shadow:0 18px 45px rgba(0,0,0,.35)}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans KR","Apple SD Gothic Neo",sans-serif;
+  line-height:1.55;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+button,[role="button"],select,summary{min-height:40px}
+:focus-visible{outline:3px solid var(--lime);outline-offset:2px;border-radius:6px}
+a{color:var(--accent)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+/* ---------- header ---------- */
+header.site{position:sticky;top:0;z-index:50;background:var(--header);color:var(--header-ink);
+  border-bottom:3px solid var(--lime)}
+.header-in{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:12px 20px;max-width:1120px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.12rem;letter-spacing:-.02em;color:var(--header-ink);text-decoration:none;min-height:40px}
+.brand .mark{width:32px;height:32px;border-radius:9px;background:var(--accent);display:grid;place-items:center;flex:none}
+.brand small{display:block;font-size:.62rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#9db8a8}
+nav.main{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+nav.main a,nav.main button{color:var(--header-ink);text-decoration:none;background:none;border:0;border-radius:10px;
+  padding:9px 12px;font-size:.92rem;font-weight:600;min-height:40px;display:inline-flex;align-items:center}
+nav.main a:hover,nav.main button:hover{background:rgba(255,255,255,.10)}
+.lang{display:flex;border:1px solid rgba(255,255,255,.35);border-radius:999px;overflow:hidden}
+.lang button{background:none;border:0;color:var(--header-ink);padding:8px 14px;font-weight:700;font-size:.88rem;min-height:40px}
+.lang button[aria-pressed="true"]{background:var(--lime);color:#14201b}
+/* ---------- hero ---------- */
+.hero{display:grid;grid-template-columns:1.25fr .75fr;gap:34px;align-items:center;padding:44px 0 30px}
+.eyebrow{font-family:var(--mono);font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:700}
+h1{font-size:clamp(2rem,5vw,3.3rem);line-height:1.08;letter-spacing:-.03em;margin:.35em 0 .4em}
+h1 .hl{background:linear-gradient(transparent 62%,var(--lime) 62%);padding:0 .08em}
+.lede{font-size:1.08rem;color:var(--muted);max-width:34em;margin:0 0 20px}
+.badges{display:flex;gap:8px;flex-wrap:wrap;list-style:none;margin:0;padding:0}
+.badges li{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:.86rem;font-weight:650}
+.flow{background:var(--header);color:var(--header-ink);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}
+.flow h2{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:#9db8a8;margin:0 0 16px;font-family:var(--mono)}
+.flow ol{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.flow li{display:flex;gap:12px;align-items:flex-start;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:12px 14px}
+.flow .n{font-family:var(--mono);background:var(--lime);color:#14201b;font-weight:800;border-radius:8px;width:26px;height:26px;display:grid;place-items:center;flex:none;font-size:.85rem}
+.flow b{display:block}
+.flow span{color:#b9cabe;font-size:.9rem}
+.flow .noserver{margin-top:14px;font-family:var(--mono);font-size:.82rem;color:var(--lime)}
+/* ---------- workspace ---------- */
+.workspace{background:var(--surface);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);overflow:hidden}
+.tabs{display:flex;gap:6px;padding:14px 14px 0;flex-wrap:wrap}
+.tab{border:1px solid var(--line);background:var(--surface2);border-radius:12px 12px 0 0;border-bottom:0;
+  padding:12px 18px;font-weight:750;font-size:.98rem;display:flex;gap:9px;align-items:center}
+.tab[aria-selected="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.tab .soon{font-size:.68rem;background:var(--line);color:var(--muted);border-radius:999px;padding:2px 8px;font-weight:700;letter-spacing:.05em}
+.tab:disabled{opacity:.55;cursor:not-allowed}
+.panel{border-top:3px solid var(--accent);padding:24px}
+.panel[hidden]{display:none}
+.panel h2{margin:0 0 4px;font-size:1.45rem;letter-spacing:-.02em}
+.panel .sub{color:var(--muted);margin:0 0 20px;max-width:46em}
+.drop{border:2px dashed var(--accent);border-radius:var(--radius);background:var(--surface2);
+  padding:34px 20px;text-align:center;transition:background .15s,transform .15s}
+.drop.over{background:var(--lime);color:#14201b;transform:scale(1.005)}
+.drop .big{font-size:1.12rem;font-weight:750;margin:6px 0 2px}
+.drop p{color:var(--muted);margin:2px 0 16px;font-size:.93rem}
+.drop.over p{color:#33473a}
+.btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--surface);
+  border-radius:12px;padding:10px 18px;font-weight:700;text-decoration:none;min-height:44px}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn.primary:disabled{opacity:.45;cursor:not-allowed}
+.btn.ghost{background:none}
+.btn.small{padding:7px 13px;min-height:40px;font-size:.9rem;border-radius:10px}
+.btn.danger:hover{border-color:var(--danger);color:var(--danger)}
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin:22px 0 6px}
+.field{background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.field label,.field .flabel{display:block;font-weight:750;font-size:.9rem;margin-bottom:9px}
+.field .hint{font-size:.8rem;color:var(--muted);margin-top:7px}
+.seg{display:flex;background:var(--surface);border:1px solid var(--line);border-radius:11px;overflow:hidden}
+.seg button{flex:1;background:none;border:0;padding:9px 6px;font-weight:700;font-size:.92rem;min-height:42px}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+input[type="range"]{width:100%;accent-color:var(--accent);min-height:40px}
+input[type="number"],input[type="text"],select{background:var(--surface);border:1px solid var(--line);
+  border-radius:10px;padding:9px 12px;min-height:44px;width:100%}
+.range-row{display:flex;align-items:center;gap:12px}
+.range-row output{font-family:var(--mono);font-weight:800;min-width:3.2em;text-align:right}
+.inline{display:flex;gap:8px;align-items:center}
+.inline>*{flex:1}
+input[type="color"]{width:52px;height:44px;border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:4px;flex:none}
+.summary{display:none;align-items:center;gap:14px;flex-wrap:wrap;background:var(--header);color:var(--header-ink);
+  border-radius:14px;padding:14px 18px;margin:18px 0 4px}
+.summary.show{display:flex}
+.summary .tot{font-family:var(--mono);font-size:.98rem}
+.summary .tot b{color:var(--lime)}
+.summary .spacer{flex:1}
+.summary .btn{background:rgba(255,255,255,.08);color:var(--header-ink);border-color:rgba(255,255,255,.3)}
+.summary .btn.primary{background:var(--lime);color:#14201b;border-color:var(--lime)}
+ul.files{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:12px}
+.file{display:grid;grid-template-columns:84px 1fr auto;gap:16px;align-items:center;
+  border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--surface)}
+.thumb{width:84px;height:64px;border-radius:10px;object-fit:contain;background:
+  repeating-conic-gradient(#cfd6cf 0% 25%,#eef1ee 0% 50%) 0 0/14px 14px;border:1px solid var(--line)}
+@media (prefers-color-scheme:dark){.thumb{background:repeating-conic-gradient(#2a3830 0% 25%,#1a2620 0% 50%) 0 0/14px 14px}}
+.file .name{font-weight:700;word-break:break-all}
+.file .meta{font-family:var(--mono);font-size:.82rem;color:var(--muted);margin-top:2px}
+.file .result{margin-top:7px;font-size:.92rem}
+.pill{display:inline-block;border-radius:999px;padding:2px 10px;font-weight:800;font-size:.82rem;font-family:var(--mono)}
+.pill.good{background:rgba(12,122,67,.14);color:var(--good)}
+.pill.bad{background:rgba(179,38,30,.12);color:var(--danger)}
+.bar{height:7px;border-radius:99px;background:var(--surface2);border:1px solid var(--line);margin-top:8px;overflow:hidden;max-width:420px}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:99px;transition:width .3s}
+.bar i.over{background:var(--danger)}
+.file .actions{display:flex;flex-direction:column;gap:8px}
+.status{min-height:1.5em;font-size:.92rem;color:var(--muted);margin:12px 2px 0}
+.status.err{color:var(--danger);font-weight:650}
+/* pdf grid */
+ol.pdfgrid{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.pdfcard{border:1px solid var(--line);border-radius:14px;padding:10px;background:var(--surface);position:relative}
+.pdfcard.dragging{opacity:.45}
+.pdfcard img{width:100%;height:110px;object-fit:contain;border-radius:9px;background:var(--surface2);border:1px solid var(--line)}
+.pdfcard .pname{font-size:.8rem;font-weight:650;word-break:break-all;margin:8px 0 2px}
+.pdfcard .pmeta{font-family:var(--mono);font-size:.74rem;color:var(--muted)}
+.pdfcard .order{position:absolute;top:16px;left:16px;background:var(--header);color:var(--lime);
+  font-family:var(--mono);font-weight:800;border-radius:8px;padding:2px 9px;font-size:.82rem}
+.pdfcard .row{display:flex;gap:6px;margin-top:9px}
+.pdfcard .row button{flex:1;border:1px solid var(--line);background:var(--surface2);border-radius:9px;min-height:40px;font-weight:700}
+.pdfcard .row button:hover{border-color:var(--accent)}
+/* ad slot placeholder: paste AdSense snippet inside */
+.adslot{margin:30px 0 0;border:1px dashed var(--line);border-radius:14px;min-height:96px;
+  display:grid;place-items:center;color:var(--muted);font-family:var(--mono);font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;background:var(--surface2)}
+/* ---------- content sections ---------- */
+section.block{padding:46px 0 6px}
+section.block>h2{font-size:1.7rem;letter-spacing:-.02em;margin:0 0 8px}
+section.block>.sub{color:var(--muted);max-width:46em;margin:0 0 22px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.step .n{font-family:var(--mono);font-weight:800;color:var(--accent);font-size:.85rem;letter-spacing:.1em}
+.step h3{margin:8px 0 6px;font-size:1.05rem}
+.step p{margin:0;color:var(--muted);font-size:.95rem}
+.prose{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px 28px}
+.prose h3{margin:22px 0 6px;font-size:1.05rem}
+.prose h3:first-child{margin-top:0}
+.prose p,.prose li{color:var(--muted)}
+.prose ul{padding-left:1.2em}
+details{background:var(--surface);border:1px solid var(--line);border-radius:14px;margin-bottom:10px;overflow:hidden}
+summary{cursor:pointer;font-weight:720;padding:16px 20px;list-style:none;display:flex;justify-content:space-between;gap:14px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-family:var(--mono);font-size:1.25rem;color:var(--accent);flex:none}
+details[open] summary::after{content:"–"}
+details .a{padding:0 20px 18px;color:var(--muted)}
+details .a p{margin:0}
+footer.site{margin-top:56px;background:var(--header);color:#b9cabe;padding:36px 0 calc(36px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+footer.site .cols{display:flex;gap:34px;flex-wrap:wrap;justify-content:space-between}
+footer.site a{color:var(--header-ink);text-decoration:none;display:inline-flex;min-height:40px;align-items:center;padding:4px 2px}
+footer.site a:hover{text-decoration:underline}
+footer.site nav{display:flex;gap:18px;flex-wrap:wrap}
+footer.site .fine{font-size:.85rem;margin-top:18px;max-width:52em}
+@media (max-width:820px){
+  .hero{grid-template-columns:1fr;padding-top:30px}
+  .file{grid-template-columns:64px 1fr}
+  .file .actions{grid-column:1/-1;flex-direction:row}
+  .file .actions .btn{flex:1;justify-content:center}
+  .thumb{width:64px;height:52px}
+  .panel{padding:18px 14px}
+  nav.main{order:3;width:100%;margin-left:0}
+  .lang{margin-left:auto}
+  ol.pdfgrid{grid-template-columns:repeat(2,1fr)}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
 </head>
 <body>
-  <h1>ZeroUpload Tools</h1>
-  <p>Privacy-first browser utilities. Launching shortly.</p>
+<header class="site">
+  <div class="header-in">
+    <a class="brand" href="#top" aria-label="LocalTool Hub">
+      <span class="mark" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 32 32"><path d="M16 4l8 3.4V15c0 5.6-3.4 9.6-8 12.4C11.4 24.6 8 20.6 8 15V7.4z" fill="#c8f169"/></svg></span>
+      <span>LocalTool Hub<small data-i18n="brandSub">Private browser tools</small></span>
+    </a>
+    <nav class="main" aria-label="Tools">
+      <button type="button" data-goto-tab="convert" data-i18n="navConvert">Image Converter</button>
+      <button type="button" data-goto-tab="pdf" data-i18n="navPdf">Image to PDF</button>
+      <a href="#faq" data-i18n="navFaq">FAQ</a>
+      <a href="#privacy" data-i18n="navPrivacy">Privacy</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" id="langEn" aria-pressed="true">EN</button>
+      <button type="button" id="langKo" aria-pressed="false">한국어</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap" id="top">
+  <div class="hero">
+    <div>
+      <p class="eyebrow" data-i18n="heroEyebrow">100% on-device · No uploads · No sign-up</p>
+      <h1><span data-i18n="heroTitle1">Private tools that</span> <span class="hl" data-i18n="heroTitle2">never upload</span> <span data-i18n="heroTitle3">your files.</span></h1>
+      <p class="lede" data-i18n="heroLede">Convert and compress PNG, JPEG and WebP images, strip EXIF metadata, and merge photos into a PDF — everything runs locally in your browser tab. Close the tab and nothing remains.</p>
+      <ul class="badges">
+        <li data-i18n="badge1">🔒 Files stay on your device</li>
+        <li data-i18n="badge2">⚡ Instant, no queue</li>
+        <li data-i18n="badge3">🧹 EXIF removed automatically</li>
+        <li data-i18n="badge4">🆓 Free, unlimited</li>
+      </ul>
+    </div>
+    <div class="flow" aria-label="How local processing works">
+      <h2 data-i18n="flowTitle">Where your file goes</h2>
+      <ol>
+        <li><span class="n">1</span><div><b data-i18n="flow1t">Your browser reads it</b><span data-i18n="flow1d">The file is opened from your disk into this tab's memory.</span></div></li>
+        <li><span class="n">2</span><div><b data-i18n="flow2t">Your device processes it</b><span data-i18n="flow2d">Conversion and PDF building use your own CPU — no server involved.</span></div></li>
+        <li><span class="n">3</span><div><b data-i18n="flow3t">You download the result</b><span data-i18n="flow3d">Saved straight back to your device. Nothing is stored anywhere.</span></div></li>
+      </ol>
+      <p class="noserver" data-i18n="flowNote">// server uploads: 0 · accounts: 0 · tracking of files: impossible by design</p>
+    </div>
+  </div>
+
+  <div class="workspace" id="tools">
+    <div class="tabs" role="tablist" aria-label="Tools">
+      <button type="button" class="tab" role="tab" id="tab-convert" aria-selected="true" aria-controls="panel-convert" data-tab="convert">🖼️ <span data-i18n="tabConvert">Image Convert &amp; Compress</span></button>
+      <button type="button" class="tab" role="tab" id="tab-pdf" aria-selected="false" aria-controls="panel-pdf" data-tab="pdf">📄 <span data-i18n="tabPdf">Image to PDF</span></button>
+      <button type="button" class="tab" disabled title="Coming soon">🧮 <span data-i18n="tabCalc">Calculators</span> <span class="soon" data-i18n="soon">SOON</span></button>
+      <button type="button" class="tab" disabled title="Coming soon">✏️ <span data-i18n="tabText">Text Tools</span> <span class="soon" data-i18n="soon">SOON</span></button>
+    </div>
+
+    <!-- ============ TOOL 1 : CONVERT ============ -->
+    <section class="panel" id="panel-convert" role="tabpanel" aria-labelledby="tab-convert">
+      <h2 data-i18n="convTitle">Image Converter &amp; Compressor</h2>
+      <p class="sub" data-i18n="convSub">Convert between PNG, JPEG and WebP, shrink file size with quality and resize controls, and remove EXIF metadata (location, camera, timestamps) in one pass.</p>
+
+      <div class="drop" id="convDrop">
+        <div aria-hidden="true" style="font-size:2rem">🖼️</div>
+        <p class="big" data-i18n="dropTitle">Drag &amp; drop images here</p>
+        <p data-i18n="dropSub">or paste from your clipboard (Ctrl/⌘+V) · PNG, JPEG, WebP, GIF, BMP, AVIF</p>
+        <button type="button" class="btn primary" id="convBrowse" data-i18n="browse">Browse files</button>
+        <button type="button" class="btn" id="convSample" data-i18n="trySample">Try a sample image</button>
+        <input type="file" id="convInput" accept="image/*" multiple hidden />
+      </div>
+
+      <div class="controls">
+        <div class="field">
+          <span class="flabel" data-i18n="outFormat">Output format</span>
+          <div class="seg" id="fmtSeg" role="group" aria-label="Output format">
+            <button type="button" data-fmt="image/jpeg" aria-pressed="true">JPEG</button>
+            <button type="button" data-fmt="image/png" aria-pressed="false">PNG</button>
+            <button type="button" data-fmt="image/webp" aria-pressed="false">WebP</button>
+          </div>
+          <p class="hint" data-i18n="fmtHint">JPEG &amp; WebP compress photos well. PNG is lossless and keeps transparency.</p>
+        </div>
+        <div class="field">
+          <label for="quality" data-i18n="quality">Quality</label>
+          <div class="range-row">
+            <input type="range" id="quality" min="10" max="100" step="1" value="82" />
+            <output id="qualityOut" for="quality">82%</output>
+          </div>
+          <p class="hint" id="qualityHint" data-i18n="qualityHint">Lower quality = smaller file. 75–85% is a good balance for photos.</p>
+        </div>
+        <div class="field">
+          <label for="maxWidth" data-i18n="maxWidth">Max width (px)</label>
+          <div class="inline">
+            <select id="maxWidthPreset" aria-label="Max width preset">
+              <option value="0" data-i18n="originalSize">Original size</option>
+              <option value="2560">2560 px</option>
+              <option value="1920">1920 px</option>
+              <option value="1280">1280 px</option>
+              <option value="800">800 px</option>
+              <option value="custom" data-i18n="custom">Custom…</option>
+            </select>
+            <input type="number" id="maxWidth" min="16" max="12000" step="1" placeholder="1920" hidden aria-label="Custom max width in pixels" />
+          </div>
+          <p class="hint" data-i18n="maxWidthHint">Wider images are scaled down proportionally. Smaller images are never enlarged.</p>
+        </div>
+        <div class="field" id="bgField">
+          <label for="bgColor" data-i18n="bgColor">JPEG background</label>
+          <div class="inline">
+            <input type="color" id="bgColor" value="#ffffff" />
+            <span class="hint" style="margin:0" data-i18n="bgHint">Transparent areas are filled with this color in JPEG output.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="summary" id="convSummary">
+        <span class="tot" id="convTotal"></span>
+        <span class="spacer"></span>
+        <button type="button" class="btn small" id="convToPdf" data-i18n="sendToPdf">Send to PDF tool →</button>
+        <button type="button" class="btn small" id="convClear" data-i18n="clearAll">Clear all</button>
+        <button type="button" class="btn small primary" id="convDownloadAll" data-i18n="downloadZip">Download all (.zip)</button>
+      </div>
+
+      <ul class="files" id="convList"></ul>
+      <p class="status" id="convStatus" role="status" aria-live="polite"></p>
+    </section>
+
+    <!-- ============ TOOL 2 : PDF ============ -->
+    <section class="panel" id="panel-pdf" role="tabpanel" aria-labelledby="tab-pdf" hidden>
+      <h2 data-i18n="pdfTitle">Merge Images into PDF</h2>
+      <p class="sub" data-i18n="pdfSub">Add multiple images, arrange their order, and generate a single PDF instantly — scanned documents, receipts, ID copies and photo sets, without uploading anything.</p>
+
+      <div class="drop" id="pdfDrop">
+        <div aria-hidden="true" style="font-size:2rem">📄</div>
+        <p class="big" data-i18n="pdfDropTitle">Drag &amp; drop images here</p>
+        <p data-i18n="dropSub">or paste from your clipboard (Ctrl/⌘+V) · PNG, JPEG, WebP, GIF, BMP, AVIF</p>
+        <button type="button" class="btn primary" id="pdfBrowse" data-i18n="browse">Browse files</button>
+        <input type="file" id="pdfInput" accept="image/*" multiple hidden />
+      </div>
+
+      <div class="controls">
+        <div class="field">
+          <span class="flabel" data-i18n="pageSize">Page size</span>
+          <div class="seg" id="pageSeg" role="group" aria-label="Page size">
+            <button type="button" data-page="a4" aria-pressed="true">A4</button>
+            <button type="button" data-page="original" aria-pressed="false" data-i18n="originalSize">Original size</button>
+          </div>
+          <p class="hint" data-i18n="pageHint">A4 fits each image on a standard page. Original keeps each image's exact pixel size as the page.</p>
+        </div>
+        <div class="field" id="orientField">
+          <span class="flabel" data-i18n="orientation">Orientation &amp; margin</span>
+          <div class="inline">
+            <select id="orientation" aria-label="Orientation">
+              <option value="auto" data-i18n="orientAuto">Auto (per image)</option>
+              <option value="portrait" data-i18n="orientPortrait">Portrait</option>
+              <option value="landscape" data-i18n="orientLandscape">Landscape</option>
+            </select>
+            <select id="margin" aria-label="Margin">
+              <option value="36" data-i18n="marginNormal">Normal margin</option>
+              <option value="0" data-i18n="marginNone">No margin</option>
+              <option value="72" data-i18n="marginWide">Wide margin</option>
+            </select>
+          </div>
+          <p class="hint" data-i18n="orientHint">Auto rotates each A4 page to match the image's shape.</p>
+        </div>
+        <div class="field">
+          <label for="pdfQuality" data-i18n="pdfQuality">Image quality in PDF</label>
+          <div class="range-row">
+            <input type="range" id="pdfQuality" min="40" max="100" step="1" value="90" />
+            <output id="pdfQualityOut" for="pdfQuality">90%</output>
+          </div>
+          <p class="hint" data-i18n="pdfQualityHint">Images are embedded as JPEG. Lower quality makes a much smaller PDF.</p>
+        </div>
+        <div class="field">
+          <label for="pdfName" data-i18n="pdfName">PDF file name</label>
+          <input type="text" id="pdfName" value="images" maxlength="80" />
+          <p class="hint" data-i18n="pdfNameHint">The .pdf extension is added automatically.</p>
+        </div>
+      </div>
+
+      <div class="summary" id="pdfSummary">
+        <span class="tot" id="pdfTotal"></span>
+        <span class="spacer"></span>
+        <button type="button" class="btn small" id="pdfClear" data-i18n="clearAll">Clear all</button>
+        <button type="button" class="btn small primary" id="pdfGenerate" data-i18n="generatePdf">Generate &amp; download PDF</button>
+      </div>
+
+      <ol class="pdfgrid" id="pdfList"></ol>
+      <p class="status" id="pdfStatus" role="status" aria-live="polite"></p>
+    </section>
+  </div>
+
+  <!-- AdSense: paste your ad unit snippet inside this slot. Keep the label for policy clarity. -->
+  <div class="adslot" aria-hidden="true"><span data-i18n="adLabel">Advertisement</span></div>
+
+  <section class="block" id="how">
+    <h2 data-i18n="howTitle">How to use</h2>
+    <p class="sub" data-i18n="howSub">Both tools work the same way: add files, adjust, download. No account, no waiting room, no watermarks.</p>
+    <div class="steps">
+      <article class="step"><span class="n">STEP 1</span><h3 data-i18n="step1t">Add your images</h3><p data-i18n="step1d">Drag and drop, browse, or paste from the clipboard. You can add many files at once — batch conversion is built in.</p></article>
+      <article class="step"><span class="n">STEP 2</span><h3 data-i18n="step2t">Adjust the settings</h3><p data-i18n="step2d">Pick an output format, quality and maximum width, or arrange PDF page order. Results update live with before/after sizes.</p></article>
+      <article class="step"><span class="n">STEP 3</span><h3 data-i18n="step3t">Download</h3><p data-i18n="step3d">Save files one by one, grab everything as a single .zip, or generate your PDF. EXIF metadata is already stripped.</p></article>
+    </div>
+  </section>
+
+  <section class="block" id="why">
+    <h2 data-i18n="whyTitle">Why local processing matters</h2>
+    <p class="sub" data-i18n="whySub">Most “free online converters” upload your files to a server you know nothing about. For ID scans, contracts, family photos and work documents, that is a real risk. This hub takes the opposite approach.</p>
+    <div class="steps">
+      <article class="step"><span class="n">PRIVACY</span><h3 data-i18n="why1t">Nothing to leak</h3><p data-i18n="why1d">Files are processed in your browser's memory and never transmitted. There is no server copy that could be breached, sold or subpoenaed.</p></article>
+      <article class="step"><span class="n">METADATA</span><h3 data-i18n="why2t">EXIF removed by design</h3><p data-i18n="why2d">Re-encoding through the browser canvas drops GPS coordinates, camera model and timestamps automatically — while keeping the photo correctly rotated.</p></article>
+      <article class="step"><span class="n">SPEED</span><h3 data-i18n="why3t">No upload, no queue</h3><p data-i18n="why3d">Large photos convert at your device's speed instead of your network's. There are no file-size limits imposed by a server plan.</p></article>
+      <article class="step"><span class="n">HONESTY</span><h3 data-i18n="why4t">See the real saving</h3><p data-i18n="why4d">Every file shows its exact before/after size and percentage change, so you know whether compression actually helped.</p></article>
+    </div>
+  </section>
+
+  <section class="block" id="faq">
+    <h2 data-i18n="faqTitle">Frequently asked questions</h2>
+    <p class="sub" data-i18n="faqSub">Straight answers about privacy, formats and limits.</p>
+    <details><summary data-i18n="faq1q">Are my files really not uploaded?</summary><div class="a"><p data-i18n="faq1a">Correct. This page contains no upload code at all — conversion and PDF generation happen with your browser's built-in image engine. You can verify it yourself: load the page, turn on airplane mode, and the tools keep working.</p></div></details>
+    <details><summary data-i18n="faq2q">Which formats can I convert?</summary><div class="a"><p data-i18n="faq2a">Output formats are PNG, JPEG and WebP, in any direction. As input you can also use GIF, BMP and AVIF (where your browser supports them). Animated GIF/WebP files are converted using their first frame. HEIC photos from iPhones are not supported by most browsers — convert them to JPEG on the phone first.</p></div></details>
+    <details><summary data-i18n="faq3q">What quality setting should I use?</summary><div class="a"><p data-i18n="faq3a">For photos, JPEG or WebP at 75–85% quality is usually indistinguishable from the original at a fraction of the size. For screenshots and text, PNG or WebP at 90%+ keeps edges sharp. The live percentage next to each file tells you exactly what you save.</p></div></details>
+    <details><summary data-i18n="faq4q">Does converting remove EXIF and location data?</summary><div class="a"><p data-i18n="faq4a">Yes. Every output file is freshly encoded from the visible pixels, so EXIF, GPS coordinates, camera details and embedded thumbnails do not carry over. The image orientation from EXIF is applied first, so portrait photos stay portrait.</p></div></details>
+    <details><summary data-i18n="faq5q">How does the image-to-PDF tool arrange pages?</summary><div class="a"><p data-i18n="faq5a">One image per page, in the order shown. Drag cards or use the arrow buttons to reorder. Choose A4 for printable documents (with auto orientation and margins) or Original size to keep each image's exact dimensions as its page size.</p></div></details>
+    <details><summary data-i18n="faq6q">Is there a file size or count limit?</summary><div class="a"><p data-i18n="faq6a">There is no server limit. The practical limit is your device's memory — dozens of typical photos are fine, while hundreds of very large images may slow the tab down. If that happens, process them in smaller batches.</p></div></details>
+    <details><summary data-i18n="faq7q">Why is my PNG bigger after conversion?</summary><div class="a"><p data-i18n="faq7a">PNG is lossless, so photographic images often grow compared with JPEG/WebP. The percentage badge turns red when output is larger — switch to JPEG or WebP, or lower the maximum width, to shrink photos.</p></div></details>
+  </section>
+
+  <section class="block" id="about">
+    <h2 data-i18n="aboutTitle">About LocalTool Hub</h2>
+    <div class="prose">
+      <p data-i18n="about1">LocalTool Hub is a small collection of everyday utilities built on one rule: your files are yours. Every tool here runs entirely in your browser using standard web technology — no uploads, no accounts, no watermarks and no artificial limits.</p>
+      <p data-i18n="about2">The first release focuses on the two image jobs people need most: converting/compressing images (with automatic EXIF removal) and merging images into a PDF. Calculators and text utilities are planned next, following the same local-only principle. The site is a static page, so it loads fast and keeps working even on a poor connection once loaded.</p>
+    </div>
+  </section>
+
+  <section class="block" id="privacy">
+    <h2 data-i18n="privacyTitle">Privacy Policy</h2>
+    <div class="prose">
+      <h3 data-i18n="priv1t">Your files</h3>
+      <p data-i18n="priv1">Files you open with these tools are processed locally in your browser and are never uploaded, transmitted or stored by us. We cannot see, access or recover your files or results. Closing or reloading the tab discards everything.</p>
+      <h3 data-i18n="priv2t">Data we collect</h3>
+      <p data-i18n="priv2">The tools themselves collect no personal data and set no cookies. Like most websites, the hosting provider may keep standard server logs (IP address, browser type, time of visit) for security and reliability.</p>
+      <h3 data-i18n="priv3t">Advertising</h3>
+      <p data-i18n="priv3">This site may display advertising served by third parties such as Google AdSense. Ad providers may use cookies or similar technologies to serve and measure ads, including personalised advertising based on your visits to this and other sites. You can manage ad personalisation in your Google Ad Settings, and opt out of some third-party cookies via your browser settings. Advertisers never receive the files you process here.</p>
+      <h3 data-i18n="priv4t">Contact &amp; changes</h3>
+      <p data-i18n="priv4">If this policy changes, the updated version will be published on this page. Questions about privacy can be sent to the site operator via the contact address listed on the hosting profile.</p>
+    </div>
+  </section>
+
+  <section class="block" id="terms">
+    <h2 data-i18n="termsTitle">Terms of Use</h2>
+    <div class="prose">
+      <ul>
+        <li data-i18n="term1">These tools are provided free of charge, “as is”, without warranties of any kind. Always keep your original files — check results before deleting sources.</li>
+        <li data-i18n="term2">You are responsible for ensuring you have the right to process and use the files you open here, and for how you use the outputs.</li>
+        <li data-i18n="term3">Because processing happens on your device, results can vary slightly between browsers and versions (for example, WebP encoding support).</li>
+        <li data-i18n="term4">To the maximum extent permitted by law, the operator is not liable for data loss or damages arising from use of these tools.</li>
+        <li data-i18n="term5">Continued use of this site means you accept these terms and the Privacy Policy above.</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="adslot" aria-hidden="true"><span data-i18n="adLabel">Advertisement</span></div>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="cols">
+      <div><strong style="color:var(--header-ink)">LocalTool Hub</strong><br /><span data-i18n="footerTag">Private utilities that run on your device.</span></div>
+      <nav aria-label="Footer">
+        <a href="#tools" data-goto-tab="convert" data-i18n="navConvert">Image Converter</a>
+        <a href="#tools" data-goto-tab="pdf" data-i18n="navPdf">Image to PDF</a>
+        <a href="#faq" data-i18n="navFaq">FAQ</a>
+        <a href="#about" data-i18n="aboutTitle">About LocalTool Hub</a>
+        <a href="#privacy" data-i18n="navPrivacy">Privacy</a>
+        <a href="#terms" data-i18n="termsTitle">Terms of Use</a>
+      </nav>
+    </div>
+    <p class="fine" data-i18n="footerFine">© LocalTool Hub. All processing happens locally in your browser — no files are uploaded or stored.</p>
+  </div>
+</footer>
+<script>
+"use strict";
+/* ============================================================
+   LocalTool Hub — 100% client-side. No network calls, no
+   libraries, no storage. Safe to deploy as a static page
+   (e.g. GitHub Pages) as a single index.html.
+   ============================================================ */
+var $ = function(s, r){ return (r||document).querySelector(s); };
+var $$ = function(s, r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); };
+
+/* ---------------- i18n ---------------- */
+var EN_TEXT = {}; /* captured from the English DOM on load */
+var KO = {
+  brandSub:"프라이버시 브라우저 도구", navConvert:"이미지 변환기", navPdf:"이미지→PDF", navFaq:"자주 묻는 질문", navPrivacy:"개인정보",
+  heroEyebrow:"100% 기기 내 처리 · 업로드 없음 · 가입 없음",
+  heroTitle1:"파일을 절대", heroTitle2:"업로드하지 않는", heroTitle3:"프라이버시 도구.",
+  heroLede:"PNG·JPEG·WebP 이미지를 변환·압축하고 EXIF 메타데이터를 제거하며, 사진을 PDF로 합치는 모든 과정이 브라우저 탭 안에서만 실행됩니다. 탭을 닫으면 아무것도 남지 않습니다.",
+  badge1:"🔒 파일은 내 기기에만", badge2:"⚡ 대기 없이 즉시 처리", badge3:"🧹 EXIF 자동 제거", badge4:"🆓 무료·무제한",
+  flowTitle:"내 파일이 가는 곳",
+  flow1t:"브라우저가 읽습니다", flow1d:"파일은 내 디스크에서 이 탭의 메모리로만 열립니다.",
+  flow2t:"내 기기가 처리합니다", flow2d:"변환과 PDF 생성은 내 CPU로 실행됩니다. 서버는 관여하지 않습니다.",
+  flow3t:"결과를 다운로드합니다", flow3d:"내 기기에 바로 저장됩니다. 어디에도 보관되지 않습니다.",
+  flowNote:"// 서버 업로드: 0 · 계정: 0 · 파일 추적: 구조적으로 불가능",
+  tabConvert:"이미지 변환·압축", tabPdf:"이미지→PDF", tabCalc:"계산기", tabText:"텍스트 도구", soon:"준비 중",
+  convTitle:"이미지 변환·압축기",
+  convSub:"PNG·JPEG·WebP 상호 변환, 품질·크기 조절로 용량 압축, EXIF 메타데이터(위치·카메라·촬영 시간) 제거를 한 번에 처리합니다.",
+  dropTitle:"이미지를 여기에 끌어다 놓으세요",
+  dropSub:"또는 클립보드에서 붙여넣기 (Ctrl/⌘+V) · PNG, JPEG, WebP, GIF, BMP, AVIF",
+  browse:"파일 선택", trySample:"샘플 이미지로 체험",
+  outFormat:"출력 형식", fmtHint:"JPEG·WebP는 사진 압축에 좋고, PNG는 무손실이며 투명도를 유지합니다.",
+  quality:"품질", qualityHint:"품질이 낮을수록 파일이 작아집니다. 사진은 75–85%가 적당합니다.",
+  maxWidth:"최대 너비 (px)", originalSize:"원본 크기", custom:"직접 입력…",
+  maxWidthHint:"더 넓은 이미지는 비율을 유지해 축소됩니다. 작은 이미지는 확대하지 않습니다.",
+  bgColor:"JPEG 배경색", bgHint:"JPEG 출력 시 투명한 영역이 이 색으로 채워집니다.",
+  sendToPdf:"PDF 도구로 보내기 →", clearAll:"모두 지우기", downloadZip:"전체 다운로드 (.zip)",
+  pdfTitle:"이미지를 PDF로 합치기",
+  pdfSub:"여러 이미지를 추가하고 순서를 정한 뒤 PDF 하나로 즉시 생성하세요. 스캔 문서·영수증·신분증 사본·사진 묶음을 업로드 없이 처리합니다.",
+  pdfDropTitle:"이미지를 여기에 끌어다 놓으세요",
+  pageSize:"페이지 크기", pageHint:"A4는 표준 페이지에 맞춰 넣고, 원본 크기는 이미지 픽셀 크기를 그대로 페이지 크기로 사용합니다.",
+  orientation:"방향·여백", orientAuto:"자동 (이미지별)", orientPortrait:"세로", orientLandscape:"가로",
+  marginNormal:"기본 여백", marginNone:"여백 없음", marginWide:"넓은 여백",
+  orientHint:"자동은 이미지 모양에 맞춰 A4 페이지를 회전합니다.",
+  pdfQuality:"PDF 내 이미지 품질", pdfQualityHint:"이미지는 JPEG로 삽입됩니다. 품질을 낮추면 PDF가 훨씬 작아집니다.",
+  pdfName:"PDF 파일 이름", pdfNameHint:".pdf 확장자는 자동으로 붙습니다.",
+  generatePdf:"PDF 생성·다운로드", adLabel:"광고",
+  howTitle:"사용 방법", howSub:"두 도구 모두 같은 방식입니다. 파일을 넣고, 조절하고, 다운로드하세요. 계정도, 대기열도, 워터마크도 없습니다.",
+  step1t:"이미지 추가", step1d:"끌어다 놓기, 파일 선택, 클립보드 붙여넣기 모두 가능합니다. 여러 파일을 한 번에 넣어 일괄 변환할 수 있습니다.",
+  step2t:"설정 조절", step2d:"출력 형식·품질·최대 너비를 고르거나 PDF 페이지 순서를 정하세요. 변환 전후 용량이 실시간으로 표시됩니다.",
+  step3t:"다운로드", step3d:"개별 저장, .zip 일괄 다운로드, PDF 생성 중 선택하세요. EXIF 메타데이터는 이미 제거된 상태입니다.",
+  whyTitle:"로컬 처리가 중요한 이유",
+  whySub:"대부분의 ‘무료 온라인 변환기’는 정체를 알 수 없는 서버에 파일을 업로드합니다. 신분증 스캔본·계약서·가족 사진·업무 문서라면 실제 위험이 됩니다. 이 허브는 정반대의 방식을 택했습니다.",
+  why1t:"유출될 것 자체가 없습니다", why1d:"파일은 브라우저 메모리에서 처리되고 전송되지 않습니다. 침해·판매·압수될 서버 사본이 존재하지 않습니다.",
+  why2t:"EXIF 제거가 기본값", why2d:"브라우저 캔버스로 다시 인코딩하면 GPS 좌표·카메라 모델·촬영 시간이 자동으로 사라지고, 사진 방향은 올바르게 유지됩니다.",
+  why3t:"업로드도 대기열도 없이", why3d:"큰 사진도 네트워크가 아닌 내 기기 속도로 변환됩니다. 서버 요금제가 정한 파일 크기 제한도 없습니다.",
+  why4t:"실제 절감량을 그대로 표시", why4d:"파일마다 변환 전후 용량과 변화율을 정확히 보여줘, 압축이 실제로 도움이 됐는지 알 수 있습니다.",
+  faqTitle:"자주 묻는 질문", faqSub:"프라이버시·형식·제한에 대한 솔직한 답변입니다.",
+  faq1q:"정말 파일이 업로드되지 않나요?",
+  faq1a:"맞습니다. 이 페이지에는 업로드 코드 자체가 없습니다. 변환과 PDF 생성은 브라우저 내장 이미지 엔진으로 실행됩니다. 직접 확인할 수도 있습니다. 페이지를 연 뒤 비행기 모드를 켜도 도구는 계속 동작합니다.",
+  faq2q:"어떤 형식을 변환할 수 있나요?",
+  faq2a:"출력 형식은 PNG·JPEG·WebP이며 서로 자유롭게 변환할 수 있습니다. 입력으로는 GIF·BMP·AVIF도 브라우저 지원 범위에서 사용할 수 있습니다. 애니메이션 GIF/WebP는 첫 프레임으로 변환됩니다. 아이폰 HEIC 사진은 대부분 브라우저가 지원하지 않으므로 휴대폰에서 JPEG로 먼저 변환해 주세요.",
+  faq3q:"품질은 어느 정도로 설정하면 좋나요?",
+  faq3a:"사진은 JPEG·WebP 75–85%면 원본과 거의 구분되지 않으면서 용량은 크게 줄어듭니다. 스크린샷·텍스트 이미지는 PNG 또는 WebP 90% 이상이 선명합니다. 파일 옆 실시간 변화율로 절감량을 바로 확인할 수 있습니다.",
+  faq4q:"변환하면 EXIF와 위치 정보가 제거되나요?",
+  faq4a:"네. 모든 출력 파일은 눈에 보이는 픽셀만으로 새로 인코딩되므로 EXIF·GPS 좌표·카메라 정보·내장 썸네일이 따라오지 않습니다. EXIF 방향 정보는 먼저 적용되므로 세로 사진은 세로로 유지됩니다.",
+  faq5q:"이미지→PDF 도구는 페이지를 어떻게 배열하나요?",
+  faq5a:"이미지 한 장이 한 페이지가 되며, 표시된 순서대로 들어갑니다. 카드를 끌어다 놓거나 화살표 버튼으로 순서를 바꾸세요. 인쇄용 문서는 A4(자동 방향·여백), 원본 치수 그대로는 ‘원본 크기’를 선택하세요.",
+  faq6q:"파일 크기나 개수 제한이 있나요?",
+  faq6a:"서버 제한은 없습니다. 실질적인 한계는 기기 메모리로, 일반적인 사진 수십 장은 문제없지만 아주 큰 이미지 수백 장은 탭이 느려질 수 있습니다. 그럴 때는 나눠서 처리해 주세요.",
+  faq7q:"변환 후 PNG가 더 커지는 이유는?",
+  faq7a:"PNG는 무손실 형식이라 사진 이미지는 JPEG/WebP보다 커지는 경우가 많습니다. 출력이 더 크면 변화율 배지가 빨갛게 표시됩니다. 사진을 줄이려면 JPEG·WebP로 바꾸거나 최대 너비를 낮춰 보세요.",
+  aboutTitle:"LocalTool Hub 소개",
+  about1:"LocalTool Hub는 ‘내 파일은 내 것’이라는 하나의 원칙으로 만든 일상 유틸리티 모음입니다. 모든 도구는 표준 웹 기술로 브라우저 안에서만 실행되며, 업로드·계정·워터마크·인위적인 제한이 없습니다.",
+  about2:"첫 버전은 가장 자주 필요한 두 가지 이미지 작업, 즉 변환·압축(EXIF 자동 제거 포함)과 이미지→PDF 합치기에 집중했습니다. 계산기와 텍스트 도구도 같은 로컬 전용 원칙으로 추가될 예정입니다. 정적 페이지라 빠르게 열리고, 한 번 로드되면 연결이 불안정해도 계속 동작합니다.",
+  privacyTitle:"개인정보 처리방침",
+  priv1t:"내 파일", priv1:"이 도구로 연 파일은 브라우저에서 로컬로 처리되며, 업로드·전송·저장되지 않습니다. 운영자는 파일이나 결과에 접근할 수 없고 복구할 수도 없습니다. 탭을 닫거나 새로고침하면 모두 사라집니다.",
+  priv2t:"수집하는 정보", priv2:"도구 자체는 개인정보를 수집하지 않고 쿠키를 설정하지 않습니다. 대부분의 웹사이트처럼 호스팅 제공업체가 보안·안정성을 위해 표준 서버 로그(IP 주소, 브라우저 종류, 방문 시간)를 보관할 수 있습니다.",
+  priv3t:"광고", priv3:"이 사이트는 Google AdSense 등 제3자가 제공하는 광고를 표시할 수 있습니다. 광고 제공업체는 광고 제공·측정을 위해 쿠키 등 기술을 사용할 수 있으며, 이 사이트와 다른 사이트 방문 기록을 바탕으로 한 맞춤 광고가 포함될 수 있습니다. Google 광고 설정에서 맞춤 광고를 관리할 수 있고, 브라우저 설정에서 일부 제3자 쿠키를 거부할 수 있습니다. 광고주에게 이곳에서 처리한 파일이 전달되는 일은 없습니다.",
+  priv4t:"문의·변경", priv4:"이 방침이 변경되면 업데이트된 버전이 이 페이지에 게시됩니다. 개인정보 관련 문의는 호스팅 프로필에 기재된 운영자 연락처로 보내 주세요.",
+  termsTitle:"이용 약관",
+  term1:"이 도구는 무료로 ‘있는 그대로’ 제공되며 어떤 보증도 하지 않습니다. 원본 파일은 항상 보관하고, 결과를 확인한 뒤 원본을 삭제하세요.",
+  term2:"여기서 여는 파일을 처리·사용할 권리가 있는지, 그리고 결과물을 어떻게 사용하는지는 이용자 본인의 책임입니다.",
+  term3:"처리가 이용자 기기에서 이뤄지므로 브라우저와 버전에 따라 결과에 약간의 차이가 있을 수 있습니다(예: WebP 인코딩 지원 여부).",
+  term4:"법이 허용하는 최대 범위에서, 운영자는 이 도구 사용으로 인한 데이터 손실이나 손해에 책임지지 않습니다.",
+  term5:"이 사이트를 계속 이용하면 위 약관과 개인정보 처리방침에 동의한 것으로 봅니다.",
+  footerTag:"내 기기에서 실행되는 프라이버시 유틸리티.",
+  footerFine:"© LocalTool Hub. 모든 처리는 브라우저에서 로컬로 이뤄지며, 파일은 업로드되거나 저장되지 않습니다."
+};
+var DYN = {
+  en:{download:"Download",remove:"Remove",moveUp:"↑",moveDown:"↓",processing:"Processing…",
+    added:function(n){return n+" image(s) added.";},
+    skipped:function(n){return n+" file(s) could not be read (unsupported format?).";},
+    convReady:function(n){return n+" image(s) ready. Adjust settings — results update automatically.";},
+    total:function(a,b,p){return "Total "+a+" → "+b+"  ("+p+")";},
+    smaller:function(p){return "−"+p+"% smaller";}, larger:function(p){return "+"+p+"% larger";},
+    pages:function(n){return n+" page(s)";},
+    pdfDone:function(name,size,n){return "Done: "+name+" ("+size+", "+n+" page(s)) downloaded.";},
+    pdfWorking:"Building PDF…", zipWorking:"Building .zip…",
+    zipDone:function(n,size){return "Downloaded "+n+" file(s) as .zip ("+size+").";},
+    sentToPdf:function(n){return n+" image(s) copied to the PDF tool.";},
+    sampleName:"sample-photo.png", noImages:"Add at least one image first.",
+    qualityPng:"PNG is lossless, so the quality slider does not apply."},
+  ko:{download:"다운로드",remove:"삭제",moveUp:"↑",moveDown:"↓",processing:"처리 중…",
+    added:function(n){return "이미지 "+n+"장을 추가했습니다.";},
+    skipped:function(n){return n+"개 파일을 읽을 수 없습니다(지원하지 않는 형식일 수 있습니다).";},
+    convReady:function(n){return "이미지 "+n+"장 준비 완료. 설정을 바꾸면 결과가 자동으로 갱신됩니다.";},
+    total:function(a,b,p){return "합계 "+a+" → "+b+"  ("+p+")";},
+    smaller:function(p){return p+"% 작아짐";}, larger:function(p){return p+"% 커짐";},
+    pages:function(n){return n+"페이지";},
+    pdfDone:function(name,size,n){return "완료: "+name+" ("+size+", "+n+"페이지) 다운로드했습니다.";},
+    pdfWorking:"PDF 생성 중…", zipWorking:".zip 생성 중…",
+    zipDone:function(n,size){return n+"개 파일을 .zip("+size+")으로 다운로드했습니다.";},
+    sentToPdf:function(n){return "이미지 "+n+"장을 PDF 도구로 복사했습니다.";},
+    sampleName:"샘플-사진.png", noImages:"먼저 이미지를 한 장 이상 추가해 주세요.",
+    qualityPng:"PNG는 무손실 형식이라 품질 슬라이더가 적용되지 않습니다."}
+};
+var lang = "en";
+function t(key){ return DYN[lang][key]; }
+function setLang(next){
+  lang = next;
+  document.documentElement.lang = next === "ko" ? "ko" : "en";
+  $("#langEn").setAttribute("aria-pressed", next === "en" ? "true" : "false");
+  $("#langKo").setAttribute("aria-pressed", next === "ko" ? "true" : "false");
+  $$("[data-i18n]").forEach(function(el){
+    var k = el.getAttribute("data-i18n");
+    el.textContent = next === "ko" ? (KO[k] || EN_TEXT[k] || el.textContent) : (EN_TEXT[k] || el.textContent);
+  });
+  document.title = next === "ko"
+    ? "LocalTool Hub — 프라이버시 이미지 변환·압축 & 이미지→PDF"
+    : "LocalTool Hub — Private Image Converter, Compressor & Image to PDF";
+  renderConv(); renderPdf(); updateQualityHint();
+  $("#convStatus").textContent = ""; $("#pdfStatus").textContent = "";
+}
+
+/* ---------------- helpers ---------------- */
+function fmtSize(bytes){
+  if (bytes < 1024) return bytes + " B";
+  if (bytes < 1024*1024) return (bytes/1024).toFixed(bytes < 10240 ? 1 : 0) + " KB";
+  return (bytes/1024/1024).toFixed(2) + " MB";
+}
+function pctChange(before, after){
+  if (!before) return 0;
+  return Math.round((1 - after/before) * 100);
+}
+function downloadBlob(blob, name){
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement("a");
+  a.href = url; a.download = name;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
+}
+function baseName(name){ return name.replace(/\.[^.]+$/, "") || "image"; }
+var uid = 0;
+
+/* Load an image file honoring EXIF orientation; re-encoding later strips EXIF. */
+function loadImage(file){
+  if (window.createImageBitmap){
+    return createImageBitmap(file, {imageOrientation:"from-image"})
+      .catch(function(){ return createImageBitmap(file); })
+      .then(function(bmp){ return {source:bmp, w:bmp.width, h:bmp.height,
+        close:function(){ if (bmp.close) bmp.close(); }}; });
+  }
+  return new Promise(function(resolve, reject){
+    var url = URL.createObjectURL(file), img = new Image();
+    img.onload = function(){ resolve({source:img, w:img.naturalWidth, h:img.naturalHeight,
+      close:function(){ URL.revokeObjectURL(url); }}); };
+    img.onerror = function(){ URL.revokeObjectURL(url); reject(new Error("decode")); };
+    img.src = url;
+  });
+}
+function drawToCanvas(img, maxW, bg){
+  var scale = maxW && img.w > maxW ? maxW / img.w : 1;
+  var w = Math.max(1, Math.round(img.w * scale)), h = Math.max(1, Math.round(img.h * scale));
+  var c = document.createElement("canvas"); c.width = w; c.height = h;
+  var ctx = c.getContext("2d");
+  if (bg){ ctx.fillStyle = bg; ctx.fillRect(0, 0, w, h); }
+  ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = "high";
+  ctx.drawImage(img.source, 0, 0, w, h);
+  return {canvas:c, w:w, h:h};
+}
+function canvasBlob(canvas, type, quality){
+  return new Promise(function(resolve){
+    canvas.toBlob(function(b){ resolve(b); }, type, quality);
+  });
+}
+function makeItem(file){
+  return loadImage(file).then(function(img){
+    return {id:++uid, file:file, img:img, thumbUrl:URL.createObjectURL(file),
+      outBlob:null, outW:0, outH:0, outName:""};
+  });
+}
+function addFiles(files, list, render, statusEl){
+  var imgs = Array.prototype.slice.call(files).filter(function(f){
+    return /^image\//.test(f.type) || /\.(png|jpe?g|webp|gif|bmp|avif)$/i.test(f.name);
+  });
+  var skipped = files.length - imgs.length, added = 0;
+  var chain = Promise.resolve();
+  imgs.forEach(function(f){
+    chain = chain.then(function(){
+      return makeItem(f).then(function(item){ list.push(item); added++; render(); })
+        .catch(function(){ skipped++; });
+    });
+  });
+  return chain.then(function(){
+    render();
+    var msg = added ? t("added")(added) : "";
+    if (skipped) msg += (msg ? " " : "") + t("skipped")(skipped);
+    statusEl.textContent = msg;
+    statusEl.className = "status" + (skipped && !added ? " err" : "");
+    return added;
+  });
+}
+function wireDrop(dropEl, inputEl, onFiles){
+  dropEl.addEventListener("dragover", function(e){ e.preventDefault(); dropEl.classList.add("over"); });
+  dropEl.addEventListener("dragleave", function(){ dropEl.classList.remove("over"); });
+  dropEl.addEventListener("drop", function(e){
+    e.preventDefault(); dropEl.classList.remove("over");
+    if (e.dataTransfer.files.length) onFiles(e.dataTransfer.files);
+  });
+  inputEl.addEventListener("change", function(){
+    if (inputEl.files.length) onFiles(inputEl.files);
+    inputEl.value = "";
+  });
+}
+window.addEventListener("dragover", function(e){ e.preventDefault(); });
+window.addEventListener("drop", function(e){ e.preventDefault(); });
+
+/* ---------------- tabs ---------------- */
+var activeTab = "convert";
+function showTab(name){
+  activeTab = name;
+  $$(".tab[data-tab]").forEach(function(tab){
+    tab.setAttribute("aria-selected", tab.getAttribute("data-tab") === name ? "true" : "false");
+  });
+  $("#panel-convert").hidden = name !== "convert";
+  $("#panel-pdf").hidden = name !== "pdf";
+}
+$$(".tab[data-tab]").forEach(function(tab){
+  tab.addEventListener("click", function(){ showTab(tab.getAttribute("data-tab")); });
+});
+$$("[data-goto-tab]").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    showTab(btn.getAttribute("data-goto-tab"));
+    $("#tools").scrollIntoView({behavior:"smooth", block:"start"});
+  });
+});
+$("#langEn").addEventListener("click", function(){ setLang("en"); });
+$("#langKo").addEventListener("click", function(){ setLang("ko"); });
+document.addEventListener("paste", function(e){
+  var files = e.clipboardData && e.clipboardData.files;
+  if (!files || !files.length) return;
+  if (activeTab === "convert") addConvFiles(files); else addPdfFiles(files);
+});
+
+/* ============================================================
+   TOOL 1 — image convert & compress
+   ============================================================ */
+var convItems = [], convGen = 0;
+var convListEl = $("#convList"), convStatus = $("#convStatus");
+
+function convSettings(){
+  var fmt = $("#fmtSeg button[aria-pressed='true']").getAttribute("data-fmt");
+  var preset = $("#maxWidthPreset").value;
+  var maxW = preset === "custom" ? (parseInt($("#maxWidth").value, 10) || 0) : parseInt(preset, 10);
+  return {fmt:fmt, quality:parseInt($("#quality").value, 10)/100, maxW:maxW,
+    bg:$("#bgColor").value};
+}
+function extFor(fmt){ return fmt === "image/png" ? "png" : fmt === "image/webp" ? "webp" : "jpg"; }
+
+function processConvItem(item, gen){
+  var s = convSettings();
+  var drawn = drawToCanvas(item.img, s.maxW, s.fmt === "image/jpeg" ? s.bg : null);
+  return canvasBlob(drawn.canvas, s.fmt, s.quality).then(function(blob){
+    if (gen !== convGen || !blob) return;
+    item.outBlob = blob; item.outW = drawn.w; item.outH = drawn.h;
+    item.outName = baseName(item.file.name) + "-converted." + extFor(s.fmt);
+  });
+}
+var convTimer = null;
+function reprocessConv(){
+  if (!convItems.length){ renderConv(); return; }
+  var gen = ++convGen;
+  convStatus.textContent = t("processing"); convStatus.className = "status";
+  var chain = Promise.resolve();
+  convItems.forEach(function(item){
+    chain = chain.then(function(){ return processConvItem(item, gen); });
+  });
+  chain.then(function(){
+    if (gen !== convGen) return;
+    renderConv();
+    convStatus.textContent = t("convReady")(convItems.length);
+  });
+}
+function scheduleReprocess(){
+  clearTimeout(convTimer);
+  convTimer = setTimeout(reprocessConv, 220);
+}
+function renderConv(){
+  convListEl.innerHTML = "";
+  var totalIn = 0, totalOut = 0, ready = 0;
+  convItems.forEach(function(item){
+    totalIn += item.file.size;
+    if (item.outBlob){ totalOut += item.outBlob.size; ready++; }
+    var li = document.createElement("li"); li.className = "file";
+    var img = document.createElement("img");
+    img.className = "thumb"; img.src = item.thumbUrl; img.alt = item.file.name;
+    var mid = document.createElement("div");
+    var name = document.createElement("div"); name.className = "name"; name.textContent = item.file.name;
+    var meta = document.createElement("div"); meta.className = "meta";
+    meta.textContent = item.img.w + "×" + item.img.h + " · " + fmtSize(item.file.size);
+    mid.appendChild(name); mid.appendChild(meta);
+    if (item.outBlob){
+      var p = pctChange(item.file.size, item.outBlob.size);
+      var res = document.createElement("div"); res.className = "result";
+      var pill = document.createElement("span");
+      pill.className = "pill " + (p >= 0 ? "good" : "bad");
+      pill.textContent = p >= 0 ? t("smaller")(p) : t("larger")(-p);
+      res.appendChild(document.createTextNode(
+        "→ " + item.outName + " · " + item.outW + "×" + item.outH + " · " + fmtSize(item.outBlob.size) + "  "));
+      res.appendChild(pill);
+      var bar = document.createElement("div"); bar.className = "bar";
+      var fill = document.createElement("i");
+      var ratio = item.file.size ? item.outBlob.size / item.file.size : 1;
+      fill.style.width = Math.min(100, Math.max(2, ratio * 100)) + "%";
+      if (ratio > 1) fill.className = "over";
+      bar.appendChild(fill);
+      mid.appendChild(res); mid.appendChild(bar);
+    } else {
+      var wait = document.createElement("div"); wait.className = "result";
+      wait.textContent = t("processing"); mid.appendChild(wait);
+    }
+    var actions = document.createElement("div"); actions.className = "actions";
+    var dl = document.createElement("button");
+    dl.type = "button"; dl.className = "btn small primary"; dl.textContent = t("download");
+    dl.disabled = !item.outBlob;
+    dl.addEventListener("click", function(){ if (item.outBlob) downloadBlob(item.outBlob, item.outName); });
+    var rm = document.createElement("button");
+    rm.type = "button"; rm.className = "btn small danger"; rm.textContent = t("remove");
+    rm.addEventListener("click", function(){
+      convItems = convItems.filter(function(x){ return x.id !== item.id; });
+      item.img.close(); URL.revokeObjectURL(item.thumbUrl);
+      renderConv();
+    });
+    actions.appendChild(dl); actions.appendChild(rm);
+    li.appendChild(img); li.appendChild(mid); li.appendChild(actions);
+    convListEl.appendChild(li);
+  });
+  var summary = $("#convSummary");
+  if (convItems.length && ready === convItems.length){
+    var p = pctChange(totalIn, totalOut);
+    $("#convTotal").textContent = t("total")(fmtSize(totalIn), fmtSize(totalOut),
+      p >= 0 ? t("smaller")(p) : t("larger")(-p));
+    summary.classList.add("show");
+  } else if (convItems.length){
+    $("#convTotal").textContent = t("processing");
+    summary.classList.add("show");
+  } else summary.classList.remove("show");
+}
+function addConvFiles(files){
+  addFiles(files, convItems, renderConv, convStatus).then(function(added){
+    if (added) reprocessConv();
+  });
+}
+wireDrop($("#convDrop"), $("#convInput"), addConvFiles);
+$("#convBrowse").addEventListener("click", function(){ $("#convInput").click(); });
+$$("#fmtSeg button").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    $$("#fmtSeg button").forEach(function(b){ b.setAttribute("aria-pressed", b === btn ? "true" : "false"); });
+    updateQualityHint(); scheduleReprocess();
+  });
+});
+function updateQualityHint(){
+  var fmt = $("#fmtSeg button[aria-pressed='true']").getAttribute("data-fmt");
+  var isPng = fmt === "image/png";
+  $("#quality").disabled = isPng;
+  $("#qualityHint").textContent = isPng ? t("qualityPng") :
+    (lang === "ko" ? KO.qualityHint : EN_TEXT.qualityHint);
+  $("#bgField").style.opacity = fmt === "image/jpeg" ? "1" : ".45";
+  $("#bgColor").disabled = fmt !== "image/jpeg";
+}
+$("#quality").addEventListener("input", function(){
+  $("#qualityOut").textContent = this.value + "%"; scheduleReprocess();
+});
+$("#maxWidthPreset").addEventListener("change", function(){
+  $("#maxWidth").hidden = this.value !== "custom";
+  if (this.value === "custom") $("#maxWidth").focus();
+  scheduleReprocess();
+});
+$("#maxWidth").addEventListener("input", scheduleReprocess);
+$("#bgColor").addEventListener("input", scheduleReprocess);
+$("#convClear").addEventListener("click", function(){
+  convItems.forEach(function(i){ i.img.close(); URL.revokeObjectURL(i.thumbUrl); });
+  convItems = []; convGen++; renderConv(); convStatus.textContent = "";
+});
+$("#convToPdf").addEventListener("click", function(){
+  if (!convItems.length) return;
+  var files = convItems.map(function(i){ return i.file; });
+  showTab("pdf");
+  addFiles(files, pdfItems, renderPdf, pdfStatus).then(function(added){
+    if (added) pdfStatus.textContent = t("sentToPdf")(added);
+  });
+});
+$("#convDownloadAll").addEventListener("click", function(){
+  var ready = convItems.filter(function(i){ return i.outBlob; });
+  if (!ready.length){ convStatus.textContent = t("noImages"); return; }
+  convStatus.textContent = t("zipWorking");
+  var used = {}, entries = [];
+  var chain = Promise.resolve();
+  ready.forEach(function(item){
+    chain = chain.then(function(){
+      return item.outBlob.arrayBuffer().then(function(buf){
+        var name = item.outName, n = 2;
+        while (used[name]){ name = baseName(item.outName) + "-" + (n++) + "." + extFor(item.outBlob.type); }
+        used[name] = true;
+        entries.push({name:name, data:new Uint8Array(buf)});
+      });
+    });
+  });
+  chain.then(function(){
+    var zip = buildZip(entries);
+    downloadBlob(zip, "converted-images.zip");
+    convStatus.textContent = t("zipDone")(entries.length, fmtSize(zip.size));
+  });
+});
+$("#convSample").addEventListener("click", function(){
+  var c = document.createElement("canvas"); c.width = 1600; c.height = 1000;
+  var x = c.getContext("2d");
+  var g = x.createLinearGradient(0, 0, 1600, 1000);
+  g.addColorStop(0, "#0c6b4f"); g.addColorStop(.55, "#2fae82"); g.addColorStop(1, "#c8f169");
+  x.fillStyle = g; x.fillRect(0, 0, 1600, 1000);
+  for (var i = 0; i < 90; i++){
+    x.fillStyle = "rgba(255,255,255," + (0.05 + Math.random() * 0.22) + ")";
+    x.beginPath();
+    x.arc(Math.random()*1600, Math.random()*1000, 12 + Math.random()*90, 0, 7);
+    x.fill();
+  }
+  x.fillStyle = "rgba(10,25,18,.85)";
+  x.font = "800 92px system-ui, sans-serif";
+  x.fillText("LocalTool Hub", 90, 470);
+  x.font = "500 44px system-ui, sans-serif";
+  x.fillText("Sample image · 1600 × 1000", 94, 545);
+  canvasBlob(c, "image/png").then(function(blob){
+    addConvFiles([new File([blob], t("sampleName"), {type:"image/png"})]);
+  });
+});
+
+/* ============================================================
+   TOOL 2 — images to PDF
+   ============================================================ */
+var pdfItems = [], dragId = null;
+var pdfListEl = $("#pdfList"), pdfStatus = $("#pdfStatus");
+
+function renderPdf(){
+  pdfListEl.innerHTML = "";
+  pdfItems.forEach(function(item, idx){
+    var li = document.createElement("li");
+    li.className = "pdfcard"; li.draggable = true; li.dataset.id = item.id;
+    var order = document.createElement("span"); order.className = "order"; order.textContent = idx + 1;
+    var img = document.createElement("img"); img.src = item.thumbUrl; img.alt = item.file.name;
+    var name = document.createElement("div"); name.className = "pname"; name.textContent = item.file.name;
+    var meta = document.createElement("div"); meta.className = "pmeta";
+    meta.textContent = item.img.w + "×" + item.img.h + " · " + fmtSize(item.file.size);
+    var row = document.createElement("div"); row.className = "row";
+    function mkBtn(label, title, fn, disabled){
+      var b = document.createElement("button");
+      b.type = "button"; b.textContent = label; b.title = title; b.disabled = !!disabled;
+      b.setAttribute("aria-label", title + ": " + item.file.name);
+      b.addEventListener("click", fn); return b;
+    }
+    row.appendChild(mkBtn("←", lang === "ko" ? "앞으로 이동" : "Move earlier", function(){ movePdf(idx, idx - 1); }, idx === 0));
+    row.appendChild(mkBtn("→", lang === "ko" ? "뒤로 이동" : "Move later", function(){ movePdf(idx, idx + 1); }, idx === pdfItems.length - 1));
+    row.appendChild(mkBtn("✕", t("remove"), function(){
+      pdfItems = pdfItems.filter(function(x){ return x.id !== item.id; });
+      item.img.close(); URL.revokeObjectURL(item.thumbUrl); renderPdf();
+    }));
+    li.appendChild(order); li.appendChild(img); li.appendChild(name);
+    li.appendChild(meta); li.appendChild(row);
+    li.addEventListener("dragstart", function(){ dragId = item.id; li.classList.add("dragging"); });
+    li.addEventListener("dragend", function(){ dragId = null; li.classList.remove("dragging"); });
+    li.addEventListener("dragover", function(e){
+      e.preventDefault();
+      if (dragId === null || dragId === item.id) return;
+      var from = pdfItems.findIndex(function(x){ return x.id === dragId; });
+      var to = pdfItems.findIndex(function(x){ return x.id === item.id; });
+      if (from < 0 || to < 0) return;
+      var moved = pdfItems.splice(from, 1)[0];
+      pdfItems.splice(to, 0, moved);
+      renderPdf();
+    });
+    pdfListEl.appendChild(li);
+  });
+  var summary = $("#pdfSummary");
+  if (pdfItems.length){
+    var total = pdfItems.reduce(function(s, i){ return s + i.file.size; }, 0);
+    $("#pdfTotal").textContent = t("pages")(pdfItems.length) + " · " + fmtSize(total);
+    summary.classList.add("show");
+  } else summary.classList.remove("show");
+}
+function movePdf(from, to){
+  if (to < 0 || to >= pdfItems.length) return;
+  var moved = pdfItems.splice(from, 1)[0];
+  pdfItems.splice(to, 0, moved);
+  renderPdf();
+}
+function addPdfFiles(files){ addFiles(files, pdfItems, renderPdf, pdfStatus); }
+wireDrop($("#pdfDrop"), $("#pdfInput"), addPdfFiles);
+$("#pdfBrowse").addEventListener("click", function(){ $("#pdfInput").click(); });
+$$("#pageSeg button").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    $$("#pageSeg button").forEach(function(b){ b.setAttribute("aria-pressed", b === btn ? "true" : "false"); });
+    var isA4 = btn.getAttribute("data-page") === "a4";
+    $("#orientField").style.opacity = isA4 ? "1" : ".45";
+    $("#orientation").disabled = !isA4; $("#margin").disabled = !isA4;
+  });
+});
+$("#pdfQuality").addEventListener("input", function(){
+  $("#pdfQualityOut").textContent = this.value + "%";
+});
+$("#pdfClear").addEventListener("click", function(){
+  pdfItems.forEach(function(i){ i.img.close(); URL.revokeObjectURL(i.thumbUrl); });
+  pdfItems = []; renderPdf(); pdfStatus.textContent = "";
+});
+$("#pdfGenerate").addEventListener("click", function(){
+  if (!pdfItems.length){ pdfStatus.textContent = t("noImages"); pdfStatus.className = "status err"; return; }
+  var btn = this; btn.disabled = true;
+  pdfStatus.textContent = t("pdfWorking"); pdfStatus.className = "status";
+  var pageMode = $("#pageSeg button[aria-pressed='true']").getAttribute("data-page");
+  var orient = $("#orientation").value, margin = parseInt($("#margin").value, 10);
+  var quality = parseInt($("#pdfQuality").value, 10) / 100;
+  var pages = [], chain = Promise.resolve();
+  pdfItems.forEach(function(item){
+    chain = chain.then(function(){
+      /* Cap embedded resolution at 3000px on the long side to keep PDFs sane. */
+      var cap = Math.max(item.img.w, item.img.h) > 3000
+        ? Math.round(item.img.w * 3000 / Math.max(item.img.w, item.img.h)) : 0;
+      var drawn = drawToCanvas(item.img, cap, "#ffffff");
+      return canvasBlob(drawn.canvas, "image/jpeg", quality)
+        .then(function(b){ return b.arrayBuffer(); })
+        .then(function(buf){
+          var page;
+          if (pageMode === "original"){
+            page = {jpeg:new Uint8Array(buf), iw:drawn.w, ih:drawn.h,
+              pageW:drawn.w, pageH:drawn.h, x:0, y:0, drawW:drawn.w, drawH:drawn.h};
+          } else {
+            var landscape = orient === "landscape" ||
+              (orient === "auto" && drawn.w > drawn.h);
+            var pageW = landscape ? 841.89 : 595.28;
+            var pageH = landscape ? 595.28 : 841.89;
+            var availW = pageW - margin * 2, availH = pageH - margin * 2;
+            var scale = Math.min(availW / drawn.w, availH / drawn.h);
+            var drawW = drawn.w * scale, drawH = drawn.h * scale;
+            page = {jpeg:new Uint8Array(buf), iw:drawn.w, ih:drawn.h,
+              pageW:pageW, pageH:pageH,
+              x:(pageW - drawW) / 2, y:(pageH - drawH) / 2, drawW:drawW, drawH:drawH};
+          }
+          pages.push(page);
+        });
+    });
+  });
+  chain.then(function(){
+    var name = ($("#pdfName").value.trim() || "images").replace(/\.pdf$/i, "") + ".pdf";
+    var pdf = buildPdf(pages, name.replace(/\.pdf$/i, ""));
+    downloadBlob(pdf, name);
+    pdfStatus.textContent = t("pdfDone")(name, fmtSize(pdf.size), pages.length);
+    btn.disabled = false;
+  }).catch(function(){
+    pdfStatus.textContent = t("skipped")(1); pdfStatus.className = "status err";
+    btn.disabled = false;
+  });
+});
+
+/* ============================================================
+   Minimal ZIP writer (store method — images are already
+   compressed, so no deflate needed). No external library.
+   ============================================================ */
+var CRC_TABLE = (function(){
+  var table = new Int32Array(256);
+  for (var n = 0; n < 256; n++){
+    var c = n;
+    for (var k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1;
+    table[n] = c;
+  }
+  return table;
+})();
+function crc32(data){
+  var crc = -1;
+  for (var i = 0; i < data.length; i++)
+    crc = (crc >>> 8) ^ CRC_TABLE[(crc ^ data[i]) & 0xFF];
+  return (crc ^ -1) >>> 0;
+}
+function buildZip(entries){
+  var enc = new TextEncoder(), chunks = [], central = [], offset = 0;
+  var now = new Date();
+  var dosTime = ((now.getHours() << 11) | (now.getMinutes() << 5) | (now.getSeconds() >> 1)) & 0xFFFF;
+  var dosDate = (((now.getFullYear() - 1980) << 9) | ((now.getMonth() + 1) << 5) | now.getDate()) & 0xFFFF;
+  entries.forEach(function(entry){
+    var nameBytes = enc.encode(entry.name), crc = crc32(entry.data), size = entry.data.length;
+    var local = new DataView(new ArrayBuffer(30));
+    local.setUint32(0, 0x04034b50, true);
+    local.setUint16(4, 20, true);            /* version needed */
+    local.setUint16(6, 0x0800, true);        /* UTF-8 filename flag */
+    local.setUint16(8, 0, true);             /* store */
+    local.setUint16(10, dosTime, true);
+    local.setUint16(12, dosDate, true);
+    local.setUint32(14, crc, true);
+    local.setUint32(18, size, true);
+    local.setUint32(22, size, true);
+    local.setUint16(26, nameBytes.length, true);
+    local.setUint16(28, 0, true);
+    chunks.push(new Uint8Array(local.buffer), nameBytes, entry.data);
+
+    var cen = new DataView(new ArrayBuffer(46));
+    cen.setUint32(0, 0x02014b50, true);
+    cen.setUint16(4, 20, true); cen.setUint16(6, 20, true);
+    cen.setUint16(8, 0x0800, true); cen.setUint16(10, 0, true);
+    cen.setUint16(12, dosTime, true); cen.setUint16(14, dosDate, true);
+    cen.setUint32(16, crc, true);
+    cen.setUint32(20, size, true); cen.setUint32(24, size, true);
+    cen.setUint16(28, nameBytes.length, true);
+    cen.setUint32(42, offset, true);
+    central.push(new Uint8Array(cen.buffer), nameBytes);
+    offset += 30 + nameBytes.length + size;
+  });
+  var centralSize = central.reduce(function(s, c){ return s + c.length; }, 0);
+  var end = new DataView(new ArrayBuffer(22));
+  end.setUint32(0, 0x06054b50, true);
+  end.setUint16(8, entries.length, true);
+  end.setUint16(10, entries.length, true);
+  end.setUint32(12, centralSize, true);
+  end.setUint32(16, offset, true);
+  return new Blob(chunks.concat(central, [new Uint8Array(end.buffer)]),
+    {type:"application/zip"});
+}
+
+/* ============================================================
+   Minimal PDF writer — embeds JPEG streams (DCTDecode),
+   one image per page. No external library.
+   ============================================================ */
+function buildPdf(pages, title){
+  var enc = new TextEncoder(), chunks = [], offsets = [], length = 0;
+  function push(data){
+    var bytes = typeof data === "string" ? enc.encode(data) : data;
+    chunks.push(bytes); length += bytes.length;
+  }
+  function num(n){ return Math.round(n * 100) / 100; }
+  var pageObj = function(i){ return 3 + i * 3; };
+  var infoObj = 3 + pages.length * 3;
+
+  push("%PDF-1.4\n%\xE2\xE3\xCF\xD3\n");
+  offsets[1] = length;
+  push("1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n");
+  offsets[2] = length;
+  push("2 0 obj\n<< /Type /Pages /Count " + pages.length + " /Kids [" +
+    pages.map(function(_, i){ return pageObj(i) + " 0 R"; }).join(" ") +
+    "] >>\nendobj\n");
+
+  pages.forEach(function(p, i){
+    var pageId = pageObj(i), contentId = pageId + 1, imageId = pageId + 2;
+    offsets[pageId] = length;
+    push(pageId + " 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 " +
+      num(p.pageW) + " " + num(p.pageH) + "] /Resources << /XObject << /Im" + i +
+      " " + imageId + " 0 R >> >> /Contents " + contentId + " 0 R >>\nendobj\n");
+
+    var content = "q " + num(p.drawW) + " 0 0 " + num(p.drawH) + " " +
+      num(p.x) + " " + num(p.y) + " cm /Im" + i + " Do Q\n";
+    offsets[contentId] = length;
+    push(contentId + " 0 obj\n<< /Length " + enc.encode(content).length +
+      " >>\nstream\n" + content + "endstream\nendobj\n");
+
+    offsets[imageId] = length;
+    push(imageId + " 0 obj\n<< /Type /XObject /Subtype /Image /Width " + p.iw +
+      " /Height " + p.ih + " /ColorSpace /DeviceRGB /BitsPerComponent 8 " +
+      "/Filter /DCTDecode /Length " + p.jpeg.length + " >>\nstream\n");
+    push(p.jpeg);
+    push("\nendstream\nendobj\n");
+  });
+
+  var safeTitle = String(title || "Images").replace(/[()\\]/g, " ").slice(0, 80);
+  offsets[infoObj] = length;
+  push(infoObj + " 0 obj\n<< /Title (" + safeTitle +
+    ") /Creator (LocalTool Hub) /Producer (LocalTool Hub) >>\nendobj\n");
+
+  var xrefPos = length, count = infoObj + 1;
+  var xref = "xref\n0 " + count + "\n0000000000 65535 f \n";
+  for (var i = 1; i < count; i++)
+    xref += String(offsets[i]).padStart(10, "0") + " 00000 n \n";
+  push(xref + "trailer\n<< /Size " + count + " /Root 1 0 R /Info " + infoObj +
+    " 0 R >>\nstartxref\n" + xrefPos + "\n%%EOF\n");
+  return new Blob(chunks, {type:"application/pdf"});
+}
+
+/* ---------------- init ---------------- */
+$$("[data-i18n]").forEach(function(el){
+  var k = el.getAttribute("data-i18n");
+  if (!(k in EN_TEXT)) EN_TEXT[k] = el.textContent;
+});
+updateQualityHint();
+renderConv(); renderPdf();
+</script>
 </body>
 </html>
